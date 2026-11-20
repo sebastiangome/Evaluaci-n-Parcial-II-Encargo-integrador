@@ -57,7 +57,8 @@ for col, nombre, titulo, ylab in [
 # Gráfico 3: ROI mediano por género
 fin = df[df.tiene_datos_financieros.astype(str).isin(['True', '1', 'Sí', 'True'])]
 g = fin.groupby('genero_principal').roi.agg(['median', 'count'])
-g = g[g['count'] >= 50].sort_values('median')
+MIN_PELIS_ROI = 30  # mínimo de películas con datos financieros por género (igual que el informe)
+g = g[g['count'] >= MIN_PELIS_ROI].sort_values('median')
 
 f, a = base(10, 6)
 a.grid(axis='x', color=GR, lw=.6)
@@ -69,9 +70,11 @@ b = a.barh(
 )
 
 for rect, v in zip(b, g['median']):
-    a.text(v + .03, rect.get_y() + rect.get_height() / 2, coma(v), va='center', fontsize=10, fontweight='bold')
+    a.text(max(v, 0) + .03, rect.get_y() + rect.get_height() / 2, coma(v), va='center', fontsize=10, fontweight='bold')
 
-a.axvline(0.70, color=TX, ls='--', lw=1)
+roi_global = fin.roi.median()
+a.axvline(roi_global, color=TX, ls='--', lw=1, label=f'Mediana global ({coma(roi_global)})')
+a.legend(frameon=False)
 a.set_xlabel('ROI mediano')
 a.set_title('ROI mediano por género · películas con datos financieros', loc='left', fontsize=14, fontweight='bold', pad=14)
 f.tight_layout()
