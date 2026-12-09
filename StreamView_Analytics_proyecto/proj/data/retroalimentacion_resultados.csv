@@ -1,0 +1,7 @@
+analisis,tipo,n,valor_1,valor_2
+popularidad,Películas,15106,20.9054136104859,11.08
+popularidad,Series,12325,70.36186937119675,37.927
+calificacion_min_votos,Películas,14183,6.3474127476556435,6.4
+calificacion_min_votos,Series,6148,7.288032693558881,7.4
+correlacion,Películas,15106,0.0806385184326224,0.21532127841298926
+correlacion,Series,12325,-0.03142520698738597,0.03556443844698127

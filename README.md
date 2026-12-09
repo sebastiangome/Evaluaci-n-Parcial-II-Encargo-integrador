@@ -6,7 +6,7 @@ Análisis exploratorio y dashboard interactivo del catálogo de contenidos de un
 **Integrantes:** Sebastián Gómez, Rafael Pacheco
 **Docente:** Alicia Ramos
 **Ejecutar en Google Colab:** [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sebastiangome/Evaluaci-n-Parcial-II-Encargo-integrador/blob/main/StreamView_Analytics_proyecto/proj/notebooks/EP2_Encargo_StreamView_corregido.ipynb)
-**Dashboard (Power BI):** `dashboard/StreamView_Dashboard_EP5.pbix` (prototipo previo en Looker Studio)
+**Dashboard (Power BI):** `dashboard/StreamView_Dashboard_EP5_v4.pbix` (prototipo previo en Looker Studio)
 
 ---
 
@@ -24,9 +24,9 @@ Entender cómo está compuesto el catálogo (volumen, géneros, países, idiomas
 │   ├── catalogo_clean_dashboard.csv
 │   └── kpis_generales.csv
 ├── notebooks/     # EP2_Encargo_StreamView_corregido.ipynb (calidad, limpieza, KPIs, EDA, exportación)
-├── dashboard/     # StreamView_Dashboard_EP5.pbix (Power BI), StreamView_tema.json y capturas
-├── images/        # Gráficos (generados por la sección 10 del notebook) e imágenes usadas en informe, resumen e infografía
-├── src/           # Código auxiliar (si aplica)
+├── dashboard/     # StreamView_Dashboard_EP5_v4.pbix (Power BI), StreamView_tema.json y medidas_DAX_retroalimentacion.md
+├── images/        # Gráficos del análisis exploratorio (las capturas del dashboard están en ../2_Dashboard)
+├── src/           # generar_graficos_presentacion.py, generar_figuras_retroalimentacion.py y analisis_retroalimentacion.py
 └── README.md
 ```
 
@@ -50,7 +50,7 @@ Ambos archivos están en `data/raw/`. Si no se encuentran localmente (por ejempl
 4. Salidas generadas:
    - `data/catalogo_clean_dashboard.csv` → 31.991 filas × 20 columnas (fuente del dashboard).
    - `data/kpis_generales.csv` → KPIs generales.
-5. Abrir `dashboard/StreamView_Dashboard_EP5.pbix` en Power BI Desktop y, si pide ubicar el origen, apuntar a `data/catalogo_clean_dashboard.csv`. Importar `StreamView_tema.json` desde Vista > Temas.
+5. Abrir `dashboard/StreamView_Dashboard_EP5_v4.pbix` en Power BI Desktop y, si pide ubicar el origen, apuntar a `data/catalogo_clean_dashboard.csv`. Importar `StreamView_tema.json` desde Vista > Temas.
 
 ## 5. Contenido del notebook
 
@@ -64,7 +64,7 @@ Ambos archivos están en `data/raw/`. Si no se encuentran localmente (por ejempl
 ## 6. Decisiones de datos relevantes
 
 - **Clave de unión:** `show_id` + `type` (el `show_id` solo no es único entre películas y series).
-- **Calificación:** se calcula solo sobre títulos calificados (`vote_count > 0`). Quedan sin calificar el 22,9 % de las series y el 5,6 % de las películas.
+- **Calificación:** el dashboard usa títulos calificados (`vote_count > 0`); el informe lo contrasta con un mínimo de 10 votos (6.148 de 15.991 series, 38,4 %; calificación 7,29 en series y 6,35 en películas). Quedan sin calificar el 22,9 % de las series y el 5,6 % de las películas.
 - **ROI** = (ingresos − presupuesto) / presupuesto. Se reporta la **mediana (0,70)** sobre las **3.540 películas** con datos financieros; la media (~780) se distorsiona por valores atípicos. Las series no tienen presupuesto ni ingresos, por lo que no tienen ROI.
 - **Géneros** homologados entre películas y series. Documentary se excluye del análisis de ROI por tamaño muestral insuficiente (n = 22).
 - **Países:** abreviaturas para legibilidad (USA, UK, S. Korea, UAE, etc.); "No especificado" no cuenta como país.
@@ -83,9 +83,9 @@ Incluye segmentaciones sincronizadas (tipo, género, país, idioma, año de estr
 ## 8. Hallazgos principales
 
 - Catálogo equilibrado: **16.000 películas y 15.991 series** (31.991 títulos); 122 países productores principales (147 si se cuentan todos los países listados por título).
-- Calificación promedio (títulos calificados): **6,63** global; **series 7,02 vs películas 6,31**.
-- Popularidad y calificación casi no se correlacionan en películas (r = 0,08).
-- Popularidad (títulos calificados): series 70,4 vs películas 20,9. A partir de **2024** las películas superan a las series (75,7 vs 73,1) y la brecha se amplía en 2025 (96,6 vs 62,8).
+- Calificación promedio (títulos calificados): **6,63** global; **series 7,02 vs películas 6,31** (con `vote_count > 0`); con 10 o más votos, **series 7,29 vs películas 6,35** (6.148 de 15.991 series, 38,4 %).
+- Popularidad y calificación tienen una asociación débil en películas (Pearson 0,08; Spearman 0,22) y en series (−0,03 y 0,04).
+- Popularidad: no se compara entre tipos (escalas distintas). Medianas por tipo: series 37,9 y películas 11,1; en 2024 las medianas son 33,4 (series) y 28,7 (películas), y en 2025, 21,0 y 15,7.
 - **ROI mediano de películas: 0,70** (63,16 % de las películas con datos es rentable). Horror (1,81) y Animation (1,15) lideran el retorno; Terror destaca por su baja inversión (presupuesto mediano ≈ 6,2 M frente a 32–59 M en Acción, Aventura y Fantasía).
 
 ## 9. Limitaciones
@@ -98,3 +98,12 @@ Incluye segmentaciones sincronizadas (tipo, género, país, idioma, año de estr
 ## 10. Entregables del proyecto
 
 Informe ejecutivo (PDF), dashboard en Power BI (.pbix), presentación, infografía y esta carpeta de proyecto.
+
+
+## 8. Ajustes de la retroalimentación final
+
+- **Popularidad:** series y películas tienen escalas distintas; se comparan medianas por separado (37,93 en series y 11,08 en películas) y percentiles dentro de cada tipo, no entre tipos.
+- **Mínimo de votos:** `src/analisis_retroalimentacion.py` calcula cuántos títulos cumplen `vote_count >= 10` y la calificación resultante.
+- **Correlación:** Pearson 0,08 y Spearman 0,22 en películas (−0,03 y 0,04 en series): asociación débil.
+- **Dashboard:** el `.pbix` v4 tiene tres páginas, texto alternativo en todos los visuales, orden de tabulación y nombres de tarjeta con unidad. Las medidas con mínimo de votos y mediana se documentan en `dashboard/medidas_DAX_retroalimentacion.md`.
+- **Ejecución:** `python src/analisis_retroalimentacion.py` y `python src/generar_figuras_retroalimentacion.py` desde la carpeta del proyecto.
