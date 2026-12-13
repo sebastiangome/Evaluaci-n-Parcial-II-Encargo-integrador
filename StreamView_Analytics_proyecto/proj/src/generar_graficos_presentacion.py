@@ -2,8 +2,10 @@ import os
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# Directorio de imágenes relativo
-os.makedirs('../images', exist_ok=True)
+# Rutas relativas a este archivo (funciona desde cualquier carpeta)
+AQUI = os.path.dirname(os.path.abspath(__file__))
+IMG = os.path.join(AQUI, '..', 'images')
+os.makedirs(IMG, exist_ok=True)
 
 # Paleta y estilo visual oscuro para presentación
 BG, TX, GR, RED, BL = '#0B1220', '#E8ECF4', '#2A3550', '#F0434B', '#4DA3FF'
@@ -21,9 +23,7 @@ def base(w, h):
     return f, a
 
 # Cargar catálogo limpio
-csv_path = '../data/catalogo_clean_dashboard.csv'
-if not os.path.exists(csv_path):
-    csv_path = 'data/catalogo_clean_dashboard.csv'
+csv_path = os.path.join(AQUI, '..', 'data', 'catalogo_clean_dashboard.csv')
 
 df = pd.read_csv(csv_path)
 UMBRAL_VOTOS = 10   # mismo umbral que el informe y el dashboard
@@ -43,7 +43,7 @@ a.set_title('Calificación promedio por año de estreno (10 o más votos)', loc=
 a.set_ylim(5.5, 8)
 a.legend(frameon=False, fontsize=11)
 f.tight_layout()
-img_out = '../images/h1_calificacion_por_anio.png' if os.path.exists('../images') else 'images/h1_calificacion_por_anio.png'
+img_out = os.path.join(IMG, 'h1_calificacion_por_anio.png')
 f.savefig(img_out, facecolor=BG)
 plt.close(f)
 print(f"Generado: {img_out}")
@@ -70,7 +70,7 @@ ejes[0].set_ylabel('Popularidad mediana (índice)')
 f.suptitle('Popularidad mediana por año: cada tipo se lee en su propia escala (títulos con votos)',
            x=0.01, ha='left', fontsize=12, fontweight='bold')
 f.tight_layout()
-img_out = '../images/h1_popularidad_por_anio.png' if os.path.exists('../images') else 'images/h1_popularidad_por_anio.png'
+img_out = os.path.join(IMG, 'h1_popularidad_por_anio.png')
 f.savefig(img_out, facecolor=BG)
 plt.close(f)
 print(f"Generado: {img_out}")
@@ -99,7 +99,7 @@ a.legend(frameon=False)
 a.set_xlabel('ROI mediano')
 a.set_title('ROI mediano por género · películas con datos financieros', loc='left', fontsize=14, fontweight='bold', pad=14)
 f.tight_layout()
-roi_out = '../images/h2_roi_por_genero.png' if os.path.exists('../images') else 'images/h2_roi_por_genero.png'
+roi_out = os.path.join(IMG, 'h2_roi_por_genero.png')
 f.savefig(roi_out, facecolor=BG)
 plt.close(f)
 print(f"Generado: {roi_out}")
