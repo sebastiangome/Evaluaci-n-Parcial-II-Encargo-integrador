@@ -79,7 +79,7 @@ Tres páginas de 1920 × 1080 px:
 2. **Series vs películas:** calificación (10 o más votos) y popularidad mediana por formato, calificación por género y títulos por rango de calificación.
 3. **Rentabilidad:** ROI mediano, películas con datos financieros, % de ROI positivo, y ROI y presupuesto mediano por género.
 
-Incluye segmentaciones sincronizadas (tipo, género, país, idioma y año), botón "Limpiar filtros" y navegador de páginas con la activa resaltada. Las medidas DAX nuevas están en `dashboard/medidas_DAX_retroalimentacion.md`. Pendiente de verificar con lector de pantalla: texto alternativo y orden de tabulación de cada visual.
+Incluye segmentaciones sincronizadas (tipo, género, país, idioma y año), botón "Limpiar filtros" y navegador de páginas con la activa resaltada. Las medidas DAX nuevas están en `dashboard/medidas_DAX_retroalimentacion.md`. Orden de tabulación definido en los 42 visuales; texto alternativo en 8 de 42 (el resto queda pendiente, junto con la verificación con lector de pantalla).
 
 ## 8. Limitaciones
 
