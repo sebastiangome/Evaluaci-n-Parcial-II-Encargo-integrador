@@ -1,4 +1,6 @@
-"""Figuras 3 y 6 del informe tras la retroalimentación: Pearson+Spearman y medianas de popularidad por tipo."""
+"""Figuras 3 y 6 del informe tras la retroalimentación: Pearson+Spearman y medianas de popularidad por tipo.
+Salidas: images/h1_popularidad_vs_calificacion.png e images/informe_popularidad_mediana_por_anio.png
+(distinta de h1_popularidad_por_anio.png, que genera generar_graficos_presentacion.py)."""
 import os
 import pandas as pd, numpy as np, matplotlib
 matplotlib.use('Agg')
@@ -22,5 +24,5 @@ for a,t,col in zip(axs,['Películas','Series'],[B,O]):
     a.set_ylim(0,y[t].max()*1.15)
 axs[0].set_ylabel('Popularidad mediana (índice)')
 fig.suptitle('Cada tipo se lee en su propia escala (mediana, títulos con votos)',fontsize=8.5,y=1.0)
-fig.tight_layout(); fig.savefig(os.path.join(IMG,'h1_popularidad_por_anio.png'),dpi=200,bbox_inches='tight'); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(IMG,'informe_popularidad_mediana_por_anio.png'),dpi=200,bbox_inches='tight'); plt.close(fig)
 print(y.loc[2022:2025].round(2))

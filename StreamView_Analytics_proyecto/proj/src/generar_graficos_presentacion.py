@@ -26,33 +26,54 @@ if not os.path.exists(csv_path):
     csv_path = 'data/catalogo_clean_dashboard.csv'
 
 df = pd.read_csv(csv_path)
-r = df[(df.vote_count > 0) & df.release_year.between(2010, 2025)]
+UMBRAL_VOTOS = 10   # mismo umbral que el informe y el dashboard
 
-# Gráficos 1 y 2: Calificación y Popularidad
-for col, nombre, titulo, ylab in [
-    ('vote_average', 'h1_calificacion_por_anio', 'Calificación promedio por año de estreno', 'Calificación (0-10)'),
-    ('popularity', 'h1_popularidad_por_anio', 'Popularidad promedio por año de estreno', 'Popularidad')
-]:
-    p = r.pivot_table(index='release_year', columns='type', values=col, aggfunc='mean')
-    f, a = base(10, 5)
+# Gráfico 1: Calificación promedio por año (títulos con 10 o más votos)
+r = df[(df.vote_count >= UMBRAL_VOTOS) & df.release_year.between(2010, 2025)]
+p = r.pivot_table(index='release_year', columns='type', values='vote_average', aggfunc='mean')
+f, a = base(10, 5)
+a.grid(axis='y', color=GR, lw=.6)
+a.set_axisbelow(True)
+a.plot(p.index, p['TV Show'], color=BL, lw=3, marker='o', label='Series')
+a.plot(p.index, p['Movie'], color=RED, lw=3, marker='o', label='Películas')
+a.set_xticks(p.index)
+a.tick_params(axis='x', labelsize=9)
+a.set_ylabel('Calificación promedio (0 a 10)')
+a.set_title('Calificación promedio por año de estreno (10 o más votos)', loc='left', fontsize=15, fontweight='bold', pad=14)
+a.set_ylim(5.5, 8)
+a.legend(frameon=False, fontsize=11)
+f.tight_layout()
+img_out = '../images/h1_calificacion_por_anio.png' if os.path.exists('../images') else 'images/h1_calificacion_por_anio.png'
+f.savefig(img_out, facecolor=BG)
+plt.close(f)
+print(f"Generado: {img_out}")
+
+# Gráfico 2: Popularidad mediana por año, un panel por tipo (escalas distintas: no se comparan entre sí)
+rp = df[(df.vote_count > 0) & df.release_year.between(2010, 2025)]
+pp = rp.pivot_table(index='release_year', columns='type', values='popularity', aggfunc='median')
+f, ejes = plt.subplots(1, 2, figsize=(10, 4.6), dpi=160)
+f.patch.set_facecolor(BG)
+for a, (tipo, nombre, color) in zip(ejes, [('Movie', 'Películas', RED), ('TV Show', 'Series', BL)]):
+    a.set_facecolor(BG)
+    for s_ in ['top', 'right']:
+        a.spines[s_].set_visible(False)
+    for s_ in ['left', 'bottom']:
+        a.spines[s_].set_color(GR)
     a.grid(axis='y', color=GR, lw=.6)
     a.set_axisbelow(True)
-    a.plot(p.index, p['TV Show'], color=BL, lw=3, marker='o', label='Series')
-    a.plot(p.index, p['Movie'], color=RED, lw=3, marker='o', label='Películas')
-    a.set_xticks(p.index)
-    a.tick_params(axis='x', labelsize=9)
-    a.set_ylabel(ylab)
-    a.set_title(titulo, loc='left', fontsize=15, fontweight='bold', pad=14)
-    if col == 'vote_average':
-        a.set_ylim(5.5, 8)
-    else:
-        a.axvline(2023.5, color=TX, ls='--', lw=1, alpha=.6)
-    a.legend(frameon=False, fontsize=11)
-    f.tight_layout()
-    img_out = f'../images/{nombre}.png' if os.path.exists('../images') else f'images/{nombre}.png'
-    f.savefig(img_out, facecolor=BG)
-    plt.close(f)
-    print(f"Generado: {img_out}")
+    a.plot(pp.index, pp[tipo], color=color, lw=3, marker='o')
+    a.set_title(nombre, loc='left', fontsize=13, fontweight='bold')
+    a.set_xticks(range(2010, 2026, 5))
+    a.set_ylim(0, pp[tipo].max() * 1.15)
+    a.set_xlabel('Año de estreno')
+ejes[0].set_ylabel('Popularidad mediana (índice)')
+f.suptitle('Popularidad mediana por año: cada tipo se lee en su propia escala (títulos con votos)',
+           x=0.01, ha='left', fontsize=12, fontweight='bold')
+f.tight_layout()
+img_out = '../images/h1_popularidad_por_anio.png' if os.path.exists('../images') else 'images/h1_popularidad_por_anio.png'
+f.savefig(img_out, facecolor=BG)
+plt.close(f)
+print(f"Generado: {img_out}")
 
 # Gráfico 3: ROI mediano por género
 fin = df[df.tiene_datos_financieros.astype(str).isin(['True', '1', 'Sí', 'True'])]
