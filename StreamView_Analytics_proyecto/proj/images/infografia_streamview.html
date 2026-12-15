@@ -1,0 +1,125 @@
+<title>Infografía StreamView</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#f6f3ee; --panel:#ffffff; --ink:#14161c; --muted:#5b6170; --line:#dcd6cb;
+  --movie:#2f6fe0; --series:#d9741a; --brand:#b91c1c; --track:#e9e4da;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#070a12; --panel:#0e1426; --ink:#f4efe6; --muted:#aab0bd; --line:#232c47;
+  --movie:#4c8dff; --series:#f59a4a; --brand:#ef4444; --track:#1a2340; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#070a12; --panel:#0e1426; --ink:#f4efe6; --muted:#aab0bd; --line:#232c47;
+  --movie:#4c8dff; --series:#f59a4a; --brand:#ef4444; --track:#1a2340; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.4;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+.wrap{max-width:1100px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--brand);padding-bottom:16px;margin-bottom:20px}
+.brand{font-weight:800;letter-spacing:.14em;color:var(--brand);font-size:13px}
+h1{margin:4px 0 0;font-size:clamp(26px,4.5vw,40px);line-height:1.1}
+.sub{color:var(--muted);max-width:56ch;font-size:15px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.kpi b{display:block;font-size:clamp(24px,3.6vw,32px);line-height:1.1}
+.kpi span{color:var(--muted);font-size:13px}
+.kpi.m b{color:var(--movie)} .kpi.s b{color:var(--series)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.tag{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--brand);text-transform:uppercase}
+.card h2{margin:4px 0 6px;font-size:19px;line-height:1.25}
+.card p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.row{display:grid;grid-template-columns:92px 1fr 54px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.row .lab{min-width:0;overflow-wrap:anywhere}
+.track{height:18px;background:var(--track);border-radius:9px;overflow:hidden}
+.fill{height:100%;border-radius:9px}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.big{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.big div{flex:1 1 110px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.big b{display:block;font-size:26px;line-height:1.1}
+.big small{color:var(--muted);font-size:12px}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.reco{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:14px;padding:18px}
+.reco h2{margin:0 0 10px;font-size:19px}
+.reco ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+footer{margin-top:16px;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:baseline}
+</style>
+
+<div class="wrap">
+<header>
+  <div>
+    <div class="brand">STREAMVIEW ANALYTICS</div>
+    <h1>Lo más grande no es lo más rentable</h1>
+  </div>
+  <p class="sub">Catálogo de 31.991 títulos analizado en Power BI para decidir qué adquirir, renovar o promocionar. ADY1104 · EFT.</p>
+</header>
+
+<section class="kpis" aria-label="Indicadores clave del catálogo">
+  <div class="kpi"><b>31.991</b><span>títulos en el catálogo</span></div>
+  <div class="kpi m"><b>16.000</b><span>películas</span></div>
+  <div class="kpi s"><b>15.991</b><span>series</span></div>
+  <div class="kpi"><b>6,63</b><span>calificación promedio (0 a 10)</span></div>
+  <div class="kpi"><b>0,70</b><span>ROI mediano (3.540 películas con datos)</span></div>
+</section>
+
+<section class="grid">
+  <article class="card" aria-labelledby="h1">
+    <div class="tag">1 · Composición</div>
+    <h2 id="h1">Tres géneros concentran el catálogo</h2>
+    <p>Títulos por género principal.</p>
+    <div class="row"><span class="lab">Drama</span><div class="track"><div class="fill" style="width:100%;background:var(--muted)"></div></div><span class="val">8.666</span></div>
+    <div class="row"><span class="lab">Comedy</span><div class="track"><div class="fill" style="width:53.97%;background:var(--muted)"></div></div><span class="val">4.677</span></div>
+    <div class="row"><span class="lab">Animation</span><div class="track"><div class="fill" style="width:35.9%;background:var(--muted)"></div></div><span class="val">3.111</span></div>
+    <div class="note">Implicancia: revisar la diversificación de géneros y países.</div>
+  </article>
+
+  <article class="card" aria-labelledby="h2">
+    <div class="tag">2 · Valoración</div>
+    <h2 id="h2">Las series se valoran mejor</h2>
+    <p>Calificación promedio, solo títulos con 10 o más votos.</p>
+    <div class="legend"><span><i class="dot" style="background:var(--series)"></i>Series</span><span><i class="dot" style="background:var(--movie)"></i>Películas</span></div>
+    <div class="row"><span class="lab">Series</span><div class="track"><div class="fill" style="width:72.9%;background:var(--series)"></div></div><span class="val">7,29</span></div>
+    <div class="row"><span class="lab">Películas</span><div class="track"><div class="fill" style="width:63.5%;background:var(--movie)"></div></div><span class="val">6,35</span></div>
+    <div class="note">Cobertura: 6.148 de 15.991 series (38,4 %) cumplen el umbral de 10 votos. Escala de 0 a 10.</div>
+  </article>
+
+  <article class="card" aria-labelledby="h3">
+    <div class="tag">3 · Rentabilidad</div>
+    <h2 id="h3">Horror y Animation rinden más</h2>
+    <p>ROI mediano por género, solo películas con presupuesto e ingresos.</p>
+    <div class="row"><span class="lab">Horror</span><div class="track"><div class="fill" style="width:100%;background:var(--brand)"></div></div><span class="val">1,81</span></div>
+    <div class="row"><span class="lab">Animation</span><div class="track"><div class="fill" style="width:63.5%;background:var(--muted)"></div></div><span class="val">1,15</span></div>
+    <div class="row"><span class="lab">Drama</span><div class="track"><div class="fill" style="width:14.9%;background:var(--muted)"></div></div><span class="val">0,27</span></div>
+    <div class="row"><span class="lab">Thriller</span><div class="track"><div class="fill" style="width:1%;background:var(--muted)"></div></div><span class="val">0,01</span></div>
+    <div class="note">Drama lidera en títulos pero rinde 0,27. Horror: presupuesto mediano de 6,2 M.</div>
+  </article>
+
+  <article class="card" aria-labelledby="h4">
+    <div class="tag">4 · Relación</div>
+    <h2 id="h4">Popularidad y calificación: asociación débil</h2>
+    <p>Correlación en películas.</p>
+    <div class="big">
+      <div><b>0,08</b><small>Pearson</small></div>
+      <div><b>0,22</b><small>Spearman</small></div>
+    </div>
+    <div class="note">Cercano a 0 = relación débil. Por eso popularidad, calidad y rentabilidad se evalúan por separado.</div>
+  </article>
+</section>
+
+<section class="reco" aria-labelledby="hr">
+  <h2 id="hr">Del hallazgo a la decisión</h2>
+  <ol>
+    <li><b>Adquisición:</b> priorizar series con 10 o más votos y evaluar Animation y Family.</li>
+    <li><b>Producción:</b> apostar por Horror y Animation.</li>
+    <li><b>Datos:</b> exigir datos financieros y de consumo en nuevos contratos (hoy solo el 22,1 % de las películas tiene datos financieros).</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Fuente: catalogo_clean_dashboard.csv (31.991 filas × 20 variables).</span>
+  <span>Equipo: Rafael Pacheco · Sebastián Gómez · Docente: Alicia Ramos</span>
+</footer>
+</div>
