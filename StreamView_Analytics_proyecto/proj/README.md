@@ -6,6 +6,8 @@ Análisis exploratorio y dashboard interactivo en Power BI sobre el catálogo de
 **Integrantes:** Sebastián Gómez y Rafael Pacheco · **Docente:** Alicia Ramos · **Sección:** 001D
 **Abrir el notebook en Colab:** [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sebastiangome/Evaluaci-n-Parcial-II-Encargo-integrador/blob/main/StreamView_Analytics_proyecto/proj/notebooks/EP2_Encargo_StreamView_corregido.ipynb)
 
+> **Ubicación:** el proyecto está en `StreamView_Analytics_proyecto/proj/` (desde la raíz del repositorio). Las rutas de este README son relativas a esa carpeta.
+
 ---
 
 ## 1. Problema y alcance
@@ -24,8 +26,9 @@ El análisis se limita a datos de catálogo. No hay usuarios, reproducciones, su
 │   └── retroalimentacion_resultados.csv  salida de src/analisis_retroalimentacion.py
 ├── notebooks/EP2_Encargo_StreamView_corregido.ipynb   calidad, limpieza, integración, KPIs, EDA y exportación
 ├── dashboard/                            .pbix de Power BI, StreamView_tema.json y medidas_DAX_retroalimentacion.md
-├── images/                               figuras del análisis exploratorio y del informe
+├── images/                               figuras del análisis, capturas del dashboard e infografía (HTML y PNG)
 ├── src/                                  scripts de análisis y de figuras
+├── requirements.txt                      dependencias de Python
 └── README.md
 ```
 
@@ -42,7 +45,7 @@ Si los CSV no están en local (por ejemplo, al abrir el notebook en Colab), el n
 
 1. Requisitos: Python 3.9 o superior.
    ```bash
-   pip install pandas numpy matplotlib seaborn jupyter
+   pip install -r requirements.txt
    ```
 2. Abrir `notebooks/EP2_Encargo_StreamView_corregido.ipynb` y ejecutar todas las celdas. La primera detecta si se está en Colab o en local. En Colab usar el botón de arriba; los resultados quedan en `/content/data` y `/content/images`.
 3. Salidas: `data/catalogo_clean_dashboard.csv` y `data/kpis_generales.csv`.
@@ -79,7 +82,11 @@ Tres páginas de 1920 × 1080 px:
 2. **Series vs películas:** calificación (10 o más votos) y popularidad mediana por formato, calificación por género y títulos por rango de calificación.
 3. **Rentabilidad:** ROI mediano, películas con datos financieros, % de ROI positivo, y ROI y presupuesto mediano por género.
 
-Incluye segmentaciones sincronizadas (tipo, género, país, idioma y año), botón "Limpiar filtros" y navegador de páginas con la activa resaltada. Las medidas DAX nuevas están en `dashboard/medidas_DAX_retroalimentacion.md`. Los 42 visuales tienen texto alternativo y orden de tabulación definidos; falta verificarlos con un lector de pantalla.
+Incluye segmentaciones sincronizadas (tipo, género, país, idioma y año), botón "Limpiar filtros" y navegador de páginas con la activa resaltada. Las medidas DAX nuevas están en `dashboard/medidas_DAX_retroalimentacion.md`. Las capturas de las tres páginas están en `images/captura_dashboard_*.png`. Los 42 visuales tienen texto alternativo y orden de tabulación definidos; falta verificarlos con un lector de pantalla.
+
+### Infografía de síntesis
+
+`images/infografia_streamview.html` resume los hallazgos y las recomendaciones en una sola página (versiones en PNG: `infografia_streamview_claro.png` y `infografia_streamview_dark.png`).
 
 ## 8. Limitaciones
 
@@ -90,4 +97,4 @@ Incluye segmentaciones sincronizadas (tipo, género, país, idioma y año), bot�
 
 ## 9. Entregables
 
-Informe ejecutivo (PDF), dashboard en Power BI (`.pbix` y capturas), presentación ejecutiva (PowerPoint y PDF) y esta carpeta del proyecto.
+Informe ejecutivo (PDF), dashboard en Power BI (`.pbix` y capturas), infografía de síntesis (HTML y PNG), presentación ejecutiva (PowerPoint y PDF) y esta carpeta del proyecto.
